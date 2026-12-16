@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valencia Pro Week · מחנה כדורגל לשחקניות בוולנסיה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#9F1B20;--red2:#C0272D;--hot:#E0464C;--pink:#DC8184;--blush:#F6DCDD;
+  --ink:#1D1D1F;--ink2:#2C2C2E;--bg:#F5F5F7;--line:#E8E8ED;--mute:#6E6E73;--soft:#C7C7CC;
+  --e:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--red)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.kick{color:var(--red);font-weight:700;font-size:15px;letter-spacing:.3px}
+.dark .kick{color:var(--pink)}
+h1,h2,h3{font-family:Rubik,sans-serif;margin:0}
+h2{font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.15}
+p{margin:0}
+section{position:relative}
+
+/* ---------- nav: turns solid + blurred on scroll ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:60;padding:18px 0;transition:background .35s,padding .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(29,29,31,.72);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-color:rgba(255,255,255,.08);padding:10px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:Rubik,sans-serif;font-weight:900;font-size:20px;letter-spacing:1px;color:#F5F5F7;text-decoration:none}
+.logo span{color:var(--hot)}
+
+/* ---------- buttons: shine sweep + arrow nudge ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;
+  font:700 18px Heebo,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(100deg,var(--red2),var(--red));
+  box-shadow:0 14px 36px -12px rgba(192,39,45,.7);transition:transform .4s var(--e),box-shadow .4s;position:relative;overflow:hidden;white-space:nowrap}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 20px 44px -12px rgba(192,39,45,.85);color:#fff}
+.btn svg{width:18px;height:18px;transition:transform .4s var(--e)}
+.btn:hover svg{transform:translateX(-4px)}
+.btn.sm{height:44px;padding:0 20px;font-size:15px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#F5F5F7;overflow:hidden;padding:140px 0 110px;min-height:100vh;display:flex;align-items:center}
+.aur{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.aur i{position:absolute;border-radius:50%;filter:blur(88px);animation:drift 18s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:34rem;height:34rem;background:var(--red);opacity:.55;top:-12rem;inset-inline-start:-10rem}
+.aur i:nth-child(2){width:30rem;height:30rem;background:#5a0d10;opacity:.8;top:35%;inset-inline-end:-12rem;animation-duration:23s;animation-delay:-7s}
+.aur i:nth-child(3){width:24rem;height:24rem;background:var(--hot);opacity:.16;bottom:-12rem;inset-inline-start:35%;animation-duration:27s;animation-delay:-12s}
+@keyframes drift{100%{transform:translate(4rem,3rem) scale(1.14)}}
+.hero .wrap{position:relative;display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.hero-txt{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:26px}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);backdrop-filter:blur(12px);padding:9px 16px 9px 18px;border-radius:999px;font-weight:500;font-size:15px;color:#E5E5EA}
+.pulse{position:relative;width:10px;height:10px;border-radius:50%;background:var(--hot);flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--hot);animation:ping 1.6s ease-out infinite}
+@keyframes ping{100%{transform:scale(2.8);opacity:0}}
+h1{font-weight:900;font-size:clamp(42px,6.2vw,80px);line-height:1.04}
+h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .l span{display:inline-block;animation:rise 1.1s var(--e) both;animation-delay:calc(.15s + var(--i)*.12s)}
+h1 em{font-style:normal;color:var(--hot)}
+@keyframes rise{0%{transform:translateY(110%);opacity:0}}
+.fadein{animation:fin 1s var(--e) both;animation-delay:var(--d,0s)}
+@keyframes fin{0%{opacity:0;transform:translateY(1.5rem)}}
+.lead{font-size:20px;line-height:1.6;color:var(--soft);max-width:560px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:9px 15px;border-radius:10px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.cta-row small{color:var(--soft);font-size:15px}
+.cd{display:flex;gap:10px}
+.cd div{min-width:74px;padding:10px 8px;border-radius:16px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}
+.cd b{display:block;font-family:Rubik,sans-serif;font-weight:900;font-size:28px;font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;color:var(--soft)}
+.ph{flex:1 1 360px;min-width:0;max-width:440px;position:relative;animation:float 7s ease-in-out infinite;margin-inline:auto}
+@keyframes float{50%{translate:0 -1rem}}
+.ph .frame{border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 32px 80px -24px rgba(0,0,0,.8),0 0 0 1px rgba(224,70,76,.12);animation:zoomin 1.6s var(--e) .3s both}
+.ph .frame img{width:100%;aspect-ratio:73/100;object-fit:cover;object-position:left center}
+@keyframes zoomin{0%{opacity:0;filter:blur(14px);transform:scale(1.06)}}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:rgba(29,29,31,.78);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);box-shadow:0 16px 40px -12px rgba(0,0,0,.6);animation:pop 1s var(--e) both;color:#F5F5F7}
+.chip b{font-family:Rubik,sans-serif;font-weight:900;font-size:26px;color:var(--hot)}
+.chip span{font-size:13px;line-height:1.3;color:var(--soft)}
+.chip.c1{bottom:-22px;inset-inline-end:-16px;animation-delay:1.1s}
+.chip.c2{top:20px;inset-inline-start:-22px;animation-delay:1.4s}
+@keyframes pop{0%{opacity:0;transform:scale(.6) translateY(1rem)}}
+.scrollcue{position:absolute;bottom:26px;inset-inline:0;margin:auto;width:26px;height:42px;border:1.5px solid rgba(255,255,255,.35);border-radius:16px}
+.scrollcue::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--hot);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{60%{transform:translateY(13px);opacity:0}100%{opacity:0}}
+
+/* ---------- ticker ---------- */
+.mq{overflow:hidden;background:var(--red);color:#fff;padding:18px 0;display:flex}
+.mq ul{display:flex;list-style:none;margin:0;padding:0;flex:0 0 auto;animation:mq 34s linear infinite}
+.mq:hover ul{animation-play-state:paused}
+.mq li{font-family:Rubik,sans-serif;font-weight:900;font-size:22px;letter-spacing:1px;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.mq li::after{content:"●";color:var(--blush);font-size:12px}
+@keyframes mq{100%{transform:translateX(100%)}}
+
+/* ---------- scroll reveal ---------- */
+.rv-on [data-rv]{opacity:0;transform:translateY(2rem) scale(.985);transition:opacity 1s var(--e),transform 1s var(--e);transition-delay:var(--d,0s)}
+.rv-on [data-rv].in{opacity:1;transform:none}
+.rv-on [data-rv="img"]{transform:scale(1.05);filter:blur(10px);transition:opacity 1.2s var(--e),transform 1.4s var(--e),filter 1.2s var(--e)}
+.rv-on [data-rv="img"].in{filter:none}
+
+/* ---------- who we are ---------- */
+.who{background:#fff;padding:110px 0}
+.row{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.col{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.body{font-size:18px;line-height:1.7;color:#3A3A3C}
+.dark .body{color:var(--soft)}
+.body strong{color:var(--ink)}
+.dark .body strong{color:#F5F5F7}
+.stats{display:flex;flex-wrap:wrap;gap:16px}
+.stat{position:relative;overflow:hidden;background:var(--bg);border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:4px;min-width:150px}
+.stat b{font-family:Rubik,sans-serif;font-weight:900;font-size:38px;color:var(--red);font-variant-numeric:tabular-nums}
+.stat p{font-size:15px;color:var(--mute)}
+.stat .bar{position:absolute;bottom:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(270deg,var(--red2),transparent);transition:width 1.6s var(--e) .3s}
+.stat.in .bar{width:100%}
+.pic{flex:1 1 360px;min-width:0;max-width:440px;border-radius:24px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
+.pic:hover img{transform:scale(1.05)}
+.shay{margin-top:80px;padding-top:80px;border-top:1px solid var(--line)}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills span{background:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px}
+.dark .pills span{background:var(--ink2)}
+
+/* ---------- word-by-word scroll text ---------- */
+.st{background:var(--ink);color:#fff;height:240vh}
+.st .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.st p{font-family:Rubik,sans-serif;font-weight:700;font-size:clamp(28px,4.2vw,54px);line-height:1.3;max-width:1000px;margin-top:18px}
+.st .w{color:rgba(255,255,255,.14);transition:color .35s}
+.st .w.on{color:#fff}
+.st .w.hl.on{color:var(--hot)}
+
+/* ---------- cards with cursor glow ---------- */
+.inc{padding:110px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:40px}
+.card{background:#fff;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:12px;border:1px solid transparent;transition:border-color .4s,transform .6s var(--e),box-shadow .6s var(--e)}
+.card:hover{transform:translateY(-6px);border-color:rgba(192,39,45,.25);box-shadow:0 24px 48px -24px rgba(159,27,32,.35)}
+.gl{position:relative;isolation:isolate;overflow:hidden}
+.gl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(18rem circle at var(--mx,50%) var(--my,0%),rgba(224,70,76,.14),transparent 62%);opacity:0;transition:opacity .4s;z-index:-1}
+.gl:hover::after{opacity:1}
+.ico{width:50px;height:50px;border-radius:14px;background:var(--blush);display:flex;align-items:center;justify-content:center;transition:transform .6s var(--e)}
+.card:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.card h3{font-size:21px;font-weight:700}
+.card p{font-size:16px;line-height:1.6;color:var(--mute)}
+
+/* ---------- evaluation steps: cycling glow ---------- */
+.ev{background:var(--red);padding:110px 0;color:#fff}
+.ev h2{color:#fff;max-width:720px}
+.ev .kick{color:var(--blush)}
+.step{background:var(--ink);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:12px;border:1px solid transparent;animation:stepglow 8s ease-in-out infinite;animation-delay:calc(var(--i)*2s)}
+@keyframes stepglow{0%,22%{border-color:rgba(246,220,221,.7);box-shadow:0 0 0 6px rgba(246,220,221,.12);transform:translateY(-4px)}30%,100%{border-color:transparent;box-shadow:none;transform:none}}
+.step .n{font-family:Rubik,sans-serif;font-weight:900;font-size:42px;color:var(--hot)}
+.step h3{font-size:20px;font-weight:700}
+.step p{font-size:15px;line-height:1.6;color:var(--soft)}
+
+/* ---------- edgar ---------- */
+.dark{background:var(--ink);color:#F5F5F7}
+.edgar{padding:110px 0}
+.edgar .pic{max-width:none;flex:1 1 480px}
+.edgar .pic img{aspect-ratio:3/2;object-position:85% center}
+.edgar h2 span{color:var(--hot)}
+
+/* ---------- day + safety ---------- */
+.day{padding:110px 0}
+.tl{background:#fff;border-radius:20px;padding:8px 26px}
+.tl div{display:flex;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+.tl div:last-child{border:0}
+.tl b{font-family:Rubik,sans-serif;min-width:112px;direction:ltr;text-align:right}
+.tl span{color:var(--mute)}
+.safe{background:var(--ink);color:#F5F5F7;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:18px}
+.safe div{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.5}
+.safe svg{flex:none;margin-top:2px}
+.safe svg path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .8s var(--e)}
+.safe.in svg path{stroke-dashoffset:0}
+.safe.in div:nth-child(2) path{transition-delay:.15s}.safe.in div:nth-child(3) path{transition-delay:.3s}.safe.in div:nth-child(4) path{transition-delay:.45s}.safe.in div:nth-child(5) path{transition-delay:.6s}
+
+/* ---------- pricing + form ---------- */
+.reg{background:var(--line);padding:110px 0}
+.tier{text-align:right;font:inherit;color:var(--ink);cursor:pointer;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:8px;background:#fff;border:3px solid transparent;transition:transform .6s var(--e),border-color .3s,box-shadow .3s}
+.tier:hover{transform:translateY(-6px)}
+.tier[aria-pressed="true"]{border-color:var(--red2);box-shadow:0 0 0 5px var(--blush)}
+.tier .tg{font-weight:700;font-size:15px;color:var(--red)}
+.tier .nm{font-family:Rubik,sans-serif;font-weight:700;font-size:22px}
+.tier .pr{font-family:Rubik,sans-serif;font-weight:900;font-size:42px}
+.tier .nt{font-size:15px;line-height:1.5;color:var(--mute)}
+form{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:28px}
+.fbox{flex:999 1 560px;min-width:0;background:#fff;border-radius:24px;padding:34px;display:flex;flex-direction:column;gap:28px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+legend{font-family:Rubik,sans-serif;font-weight:700;font-size:20px;margin-bottom:16px;padding:0}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.fld input,.fld select{height:50px;border:1.5px solid #D2D2D7;border-radius:12px;padding:0 14px;background:#fff;color:var(--ink);font:inherit;font-size:16px;transition:border-color .25s,box-shadow .25s}
+.fld input:focus,.fld select:focus{outline:0;border-color:var(--red2);box-shadow:0 0 0 4px var(--blush)}
+.agree{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--mute)}
+.agree input{width:22px;height:22px;margin:0;accent-color:var(--red);flex:none}
+aside{flex:1 1 300px;min-width:0;background:var(--ink);color:#F5F5F7;border-radius:24px;padding:34px;display:flex;flex-direction:column;gap:18px;position:sticky;top:90px}
+aside .ln{display:flex;justify-content:space-between;font-size:16px}
+aside .ln.m{color:var(--soft)}
+aside .sep{height:1px;background:#3A3A3C}
+aside small{font-size:14px;line-height:1.6;color:var(--soft)}
+aside .btn{width:100%}
+#selPrice,#balance{transition:opacity .25s}
+.done{display:none;margin-top:28px;background:var(--ink);color:#F5F5F7;border-radius:24px;padding:48px 34px;flex-direction:column;gap:14px;align-items:flex-start;animation:pop .8s var(--e) both}
+.done.show{display:flex}
+.done b{font-family:Rubik,sans-serif;font-weight:900;font-size:38px}
+.done p{font-size:18px;line-height:1.6;color:var(--soft);max-width:640px}
+.ghost{background:transparent;border:1.5px solid #F5F5F7;color:#F5F5F7;border-radius:999px;padding:12px 24px;font:700 16px Heebo,sans-serif;cursor:pointer}
+
+/* ---------- faq ---------- */
+.faq{padding:110px 0}
+.faq .wrap{max-width:860px;display:flex;flex-direction:column;gap:14px}
+.faq details{background:#fff;border-radius:18px;border:1px solid transparent;transition:border-color .3s}
+.faq details[open]{border-color:rgba(192,39,45,.3)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;font-weight:400;color:var(--red2);transition:transform .4s var(--e);line-height:1}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 24px 22px;font-size:16px;line-height:1.6;color:var(--mute)}
+
+.elogo{width:96px;height:96px;object-fit:contain;border-radius:16px;background:#fff;box-shadow:0 10px 30px -14px rgba(0,0,0,.25)}
+.own{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:18px;padding:14px 20px 14px 14px;align-self:flex-start;transition:transform .6s var(--e)}
+.own:hover{transform:translateY(-4px)}
+.own img{width:64px;height:64px;border-radius:12px}
+.own b{font-family:Rubik,sans-serif;font-size:18px}
+.own span{display:block;font-size:14px;color:var(--mute)}
+.partners{display:flex;align-items:center;gap:12px}
+.partners img{height:44px;width:44px;object-fit:contain;border-radius:10px;background:#fff}
+footer{background:var(--ink);color:#A1A1A6;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+/* mobile sticky CTA */
+.fab{position:fixed;inset-inline:16px;bottom:16px;z-index:55;display:none;transform:translateY(160%);transition:transform .6s var(--e)}
+.fab.show{transform:none}
+@media (max-width:720px){.fab{display:flex}.chip.c2{inset-inline-start:-6px}.chip.c1{inset-inline-end:-6px}.hero{padding-top:110px}}
+
+@media (prefers-reduced-motion:reduce){
+  *,::before,::after{animation:none!important;transition:none!important}
+  .rv-on [data-rv]{opacity:1;transform:none;filter:none}
+  .st{height:auto}.st .pin{position:static;height:auto;padding:110px 0}.st .w{color:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">VALENCIA <span>PRO</span> WEEK</a>
+    <a class="btn sm" href="#register">להרשמה</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="hero-txt">
+      <div class="badge fadein" style="--d:.05s"><span class="pulse"></span>ההרשמה פתוחה · 11–18 באפריל 2027 · ולנסיה</div>
+      <h1>
+        <span class="l"><span style="--i:0">שבוע אחד</span></span>
+        <span class="l"><span style="--i:1">כמו מקצוענית.</span></span>
+        <span class="l"><span style="--i:2"><em>בספרד.</em></span></span>
+      </h1>
+      <p class="lead fadein" style="--d:.55s">מחנה האימונים הראשון בספרד שנבנה לשחקניות ישראליות: שני אימונים ביום עם מאמנים ספרדים, משחקים מול אקדמיות מוולנסיה, והערכה מקצועית אישית שחוזרת איתך הביתה.</p>
+      <div class="tags fadein" style="--d:.7s"><span>בנות בלבד</span><span>גילאי 12–17</span><span>טיסה כלולה</span><span>צוות דובר עברית</span><span>חוזרות לפני ליל הסדר</span></div>
+      <div class="cta-row fadein" style="--d:.85s">
+        <a class="btn" href="#register">שריינו מקום · ₪10,900
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <small>מחיר מוקדם ל־16 הנרשמות הראשונות</small>
+      </div>
+      <div class="cd fadein" style="--d:1s" aria-label="זמן עד תחילת המחנה">
+        <div><b id="cdD">0</b><span>ימים</span></div>
+        <div><b id="cdH">0</b><span>שעות</span></div>
+        <div><b id="cdM">0</b><span>דקות</span></div>
+        <div><b id="cdS">0</b><span>שניות</span></div>
+      </div>
+    </div>
+    <div class="ph">
+      <div class="frame"><img src="img/hero.webp" alt="שחקניות Eture Women Soccer בחולצות האדומות של Eture"></div>
+      <div class="chip c1"><b>32</b><span>מקומות<br>בלבד</span></div>
+      <div class="chip c2"><b>10</b><span>אימונים<br>בשבוע</span></div>
+    </div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"></div>
+</section>
+
+<!-- TICKER -->
+<div class="mq" dir="ltr" aria-hidden="true">
+  <ul><li>VALENCIA PRO WEEK</li><li>ETURE SPORTS</li><li>11–18.04.2027</li><li>בנות בלבד</li><li>LALIGA</li><li>שני אימונים ביום</li><li>NCAA</li></ul>
+  <ul><li>VALENCIA PRO WEEK</li><li>ETURE SPORTS</li><li>11–18.04.2027</li><li>בנות בלבד</li><li>LALIGA</li><li>שני אימונים ביום</li><li>NCAA</li></ul>
+</div>
+
+<!-- WHO WE ARE -->
+<section class="who">
+  <div class="wrap">
+    <div class="row">
+      <div class="col">
+        <img class="elogo" src="img/eture-logo.png" alt="Eture Sports" data-rv>
+        <div class="kick" data-rv>מי אנחנו</div>
+        <h2 data-rv style="--d:.1s"><span style="color:var(--red)">Eture Sports:&nbsp;</span>האחים צ׳ימו וחיימה מראייס</h2>
+        <p class="body" data-rv style="--d:.15s">Eture היא סוכנות הגיוס המובילה באירופה לכדורגל המכללות בארה״ב. כבר עשר שנים היא מפעילה בוולנסיה תוכנית מגורים ואימונים שנבנתה כדי להביא שחקנים ושחקניות לליגת המכללות האמריקאית (NCAA).</p>
+        <p class="body" data-rv style="--d:.2s">את Eture הקימו שני אחים: <strong>חיימה מראייס</strong>, המנכ״ל, ו־<strong>צ׳ימו מראייס</strong>, המנהל הגלובלי. הלימודים והכדורגל בארה״ב שינו להם את החיים, ומשם נולד הרעיון: לתת לשחקנים צעירים את אותה הזדמנות. היום הצוות שלהם פועל בוולנסיה, בווינרוס, בארה״ב ובבריטניה, תחת רוח שהם קוראים לה Made in Adversity: חוסן, משמעת וצמיחה, במגרש ומחוצה לו.</p>
+        <p class="body" data-rv style="--d:.25s">עכשיו Eture פותחת את הדלת גם לשחקניות ישראליות: שבוע אחד במתקנים שלה, עם הצוות שלה, באותה שיטה שכבר שלחה מאות שחקנים למכללות.</p>
+        <div class="stats">
+          <div class="stat" data-rv style="--d:.05s"><b data-count="10">0</b><p>שנים בוולנסיה</p><span class="bar"></span></div>
+          <div class="stat" data-rv style="--d:.15s"><b data-count="790">0</b><p>שחקנים שהגיעו למכללות בארה״ב</p><span class="bar"></span></div>
+          <div class="stat" data-rv style="--d:.25s"><b>NCAA</b><p>מסלול מספרד למכללות</p><span class="bar"></span></div>
+        </div>
+      </div>
+      <div class="pic" data-rv="img"><img src="img/eture-team.jpg" alt="אנשי Eture עם גביע העולם על המגרש" style="aspect-ratio:528/600"></div>
+    </div>
+
+    <div class="row shay">
+      <div class="pic" data-rv="img" style="max-width:360px"><img src="img/shay.jpg" alt="שי שדה במדי נבחרת ישראל עם סרט קפטנית" style="aspect-ratio:3/4;object-position:center 20%"></div>
+      <div class="col">
+        <h2 data-rv style="font-size:clamp(26px,3vw,38px)"><span style="color:var(--red)">שי שדה</span>, קפטנית נבחרת ישראל לשעבר</h2>
+        <p class="body" data-rv style="--d:.1s">שי שיחקה עשור שלם בנבחרת ישראל הבוגרת וענדה את סרט הקפטנית. לפני שחזרה לשחק בישראל היא עשתה בדיוק את הדרך שהבנות שלנו חולמות עליה: שיחקה בליגת המכללות בארה״ב והפכה שם לשחקנית מובילה.</p>
+        <p class="body" data-rv style="--d:.15s">שי היא חלק מהצוות של Valencia Pro Week, והיא כאן כדי להראות לדור הבא שהדרך הזו פתוחה גם להן. משחקנית שהייתה שם, לשחקניות שרק מתחילות.</p>
+        <div class="pills" data-rv style="--d:.2s"><span>49 הופעות בנבחרת הבוגרת</span><span>קפטנית הנבחרת</span><span>בוגרת ליגת המכללות בארה״ב</span></div>
+        <div class="own" data-rv style="--d:.25s"><img src="img/firsteam.png" alt="Firsteam"><div><span>שי שדה מכהנת כ־CEO של</span><b>Firsteam</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORD-BY-WORD -->
+<section class="st" id="st">
+  <div class="pin"><div class="wrap">
+    <div class="kick" style="color:var(--pink)">למה דווקא המחנה הזה</div>
+    <p data-words>רוב המחנות נותנים שבוע של אימונים. אצלנו היא מקבלת [שבוע של מקצוענית]: מאמנים ספרדים, משחקים מול אקדמיות מוולנסיה, ו[הערכה אישית שחוזרת איתה הביתה].</p>
+  </div></div>
+</section>
+
+<!-- INCLUDED -->
+<section class="inc">
+  <div class="wrap">
+    <div class="kick" data-rv>מה כלול</div>
+    <h2 data-rv style="--d:.1s;font-weight:700">הכל במחיר אחד. מהנחיתה ועד הנחיתה.</h2>
+    <div class="grid" id="included"></div>
+  </div>
+</section>
+
+<!-- EVALUATION -->
+<section class="ev">
+  <div class="wrap">
+    <div class="kick" data-rv>חבילת ההערכה האישית</div>
+    <h2 data-rv style="--d:.1s;margin-top:12px">היא לא רק מתאמנת. היא חוזרת עם תוכנית.</h2>
+    <div class="grid" id="evalSteps" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
+  </div>
+</section>
+
+<!-- EDGAR -->
+<section class="dark edgar">
+  <div class="wrap row">
+    <div class="pic" data-rv="img"><img src="img/edgar.jpg" alt="אדגר סורנוסה סולר על הקווים במשחק של לבאנטה נשים"></div>
+    <div class="col" style="flex-basis:420px">
+      <div class="kick" data-rv>פוגשות את מי שמזהה כישרונות</div>
+      <h2 data-rv style="--d:.1s">במהלך השבוע הבנות יפגשו את <span>אדגר סורנוסה סולר</span></h2>
+      <p class="body" data-rv style="--d:.15s">אדגר הוא חלק מצוות איתור הכישרונות של Eture בכדורגל נשים. הוא היה יותר מעשור ב־<strong>Levante UD</strong>, מועדון מוולנסיה שמשחק ב־<strong>LaLiga</strong>, הליגה הבכירה בספרד. מתוכם שמונה שנים בכדורגל נשים, ועבד שם בסקאוטינג, בפיתוח שחקניות ובניהול מקצועי.</p>
+      <p class="body" data-rv style="--d:.2s">היום הוא עוזר לשחקניות למצוא את הדרך שלהן בכדורגל נשים באירופה וכדורגל מכללות בארה״ב. במחנה הבנות יכירו מקרוב איך נראה המסלול הזה.</p>
+      <div class="pills" data-rv style="--d:.25s"><span>10+ שנים ב־Levante UD (LaLiga)</span><span>8 שנים בכדורגל נשים</span><span>מסלול למכללות בארה״ב</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY + SAFETY -->
+<section class="day">
+  <div class="wrap row" style="align-items:flex-start;gap:40px">
+    <div class="col" style="flex-basis:460px">
+      <h2 data-rv style="font-size:34px;font-weight:700">יום טיפוסי</h2>
+      <div class="tl" id="day" data-rv style="--d:.1s"></div>
+    </div>
+    <div class="col" style="flex-basis:460px">
+      <h2 data-rv style="font-size:34px;font-weight:700">בטיחות, בלי פשרות</h2>
+      <div class="safe" id="safety" data-rv style="--d:.1s"></div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="reg" id="register">
+  <div class="wrap">
+    <div class="kick" data-rv>הרשמה · 32 מקומות בלבד</div>
+    <h2 data-rv style="--d:.1s;font-weight:700;margin-bottom:32px">בחרו מסלול ושריינו מקום</h2>
+    <div class="grid" id="tiers" style="margin-top:0"></div>
+
+    <h3 data-rv style="font-weight:900;font-size:clamp(26px,3vw,36px);margin-top:48px">טופס הרשמה</h3>
+    <p data-rv style="--d:.05s;font-size:17px;line-height:1.6;color:var(--mute);margin-top:8px">ממלאים את הפרטים, ונציג חוזר אליכם בוואטסאפ תוך 24 שעות עם קישור לתשלום המקדמה.</p>
+
+    <form id="form" data-rv style="--d:.1s">
+      <div class="fbox">
+        <fieldset>
+          <legend>פרטי השחקנית</legend>
+          <label class="fld">שם מלא<input required name="player" autocomplete="off"></label>
+          <label class="fld">שנת לידה<select required name="year"><option value="">בחרו</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option></select></label>
+          <label class="fld">קבוצה / מועדון<input required name="club"></label>
+          <label class="fld">עמדה<select name="pos"><option>שוערת</option><option>הגנה</option><option>קישור</option><option>התקפה</option></select></label>
+          <label class="fld">מידת חולצה<select name="size"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>
+          <label class="fld">כשרות<select name="kosher"><option>רגיל</option><option>כשר</option></select></label>
+        </fieldset>
+        <fieldset>
+          <legend>פרטי ההורה</legend>
+          <label class="fld">שם ההורה<input required name="parent"></label>
+          <label class="fld">טלפון (וואטסאפ)<input required type="tel" name="phone" dir="ltr"></label>
+          <label class="fld">אימייל<input required type="email" name="email" dir="ltr"></label>
+        </fieldset>
+        <label class="agree"><input type="checkbox" required>קראתי ואני מסכים/ה לתנאי ההשתתפות ומדיניות הביטול. ביטול מלא עד 1 במרץ (בניכוי ₪500).</label>
+      </div>
+      <aside>
+        <div style="font-family:Rubik,sans-serif;font-weight:700;font-size:20px">סיכום</div>
+        <div class="ln"><span id="selName"></span><b id="selPrice"></b></div>
+        <div class="ln m"><span>מקדמה היום</span><span>₪2,000</span></div>
+        <div class="ln m"><span>יתרה עד 15.3 (עד 6 תשלומים)</span><span id="balance"></span></div>
+        <div class="sep"></div>
+        <small>כולל טיסה, ביטוח, לינה, ארוחות, ערכת ביגוד, העברות וחבילת הערכה אישית.</small>
+        <button class="btn" type="submit">שריינו מקום</button>
+        <div style="font-size:13px;color:#A1A1A6;text-align:center">התשלום מתבצע בקישור מאובטח שנשלח אליכם</div>
+      </aside>
+    </form>
+
+    <div class="done" id="done">
+      <b>המקום נשמר!</b>
+      <p>קיבלנו את הפרטים. נציג יחזור אליכם בוואטסאפ תוך 24 שעות עם קישור לתשלום המקדמה (₪2,000) וכל פרטי הטיסה.</p>
+      <button class="ghost" type="button" id="again">רישום שחקנית נוספת</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap" id="faq">
+    <h2 data-rv style="font-size:34px;font-weight:700;margin-bottom:16px">שאלות של הורים</h2>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" style="font-size:16px">VALENCIA <span>PRO</span> WEEK</span>
+    <span class="partners">[טלפון] · [וואטסאפ] · [אימייל] · בשיתוף <img src="img/eture-logo.png" alt="Eture Sports"><img src="img/firsteam.png" alt="Firsteam"></span>
+  </div>
+</footer>
+
+<a class="btn fab" id="fab" href="#register">שריינו מקום · ₪10,900</a>
+
+<script>
+(function(){
+  var included = [
+    { t:'10 אימונים בשבוע', b:'שני אימונים ביום עם מאמנים ספרדים בעלי רישיון UEFA, כולל אימוני שוערות ייעודיים.', i:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5 4 3-1.5 5h-5L8 10z' },
+    { t:'משחקים מול אקדמיות', b:'2–3 משחקי אימון מול קבוצות בנות מוולנסיה. כל משחק מצולם.', i:'M3 4h18v16H3zM12 4v16M3 12h4M17 12h4' },
+    { t:'כמו בקבוצה מקצוענית', b:'כוח וכושר, מניעת פציעות, תזונה, פסיכולוגיית ספורט וניתוח וידאו. פיזיותרפיסטית במקום.', i:'M22 12h-4l-3 9L9 3l-3 9H2' },
+    { t:'כדורגל נשים ברמה הגבוהה', b:'צפייה במשחק ליגת Liga F או באימון של קבוצת נשים בכירה.', i:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3' },
+    { t:'ערכת ביגוד מלאה', b:'2 חולצות אימון, מכנסיים, גרביים, חולצת משחק עם שם ומספר, קפוצ׳ון ותיק.', i:'M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z' },
+    { t:'טיסה, לינה ואוכל', b:'טיסה קבוצתית מתל אביב, העברות, חדרים של 2–4 בנות, פנסיון מלא בהתאמת תזונאית.', i:'M2 16l20-6-3-3-6 2-6-5-2 1 4 6-5 2-2-1z' }
+  ];
+  var evalSteps = [
+    { n:'01', t:'מבדקי כושר', b:'ספרינט, זריזות ו־Yo-Yo ביום הראשון וביום השישי, ומספרים של לפני ואחרי.' },
+    { n:'02', t:'דוח מקצועי בכתב', b:'טכניקה, טקטיקה, כושר ומנטליות, עם נקודות ברורות להמשך.' },
+    { n:'03', t:'קליפ היילייטס אישי', b:'2–3 דקות של הרגעים הכי טובים שלה, מוכן לשיתוף.' },
+    { n:'04', t:'שיחת זום מסכמת', b:'30 דקות עם השחקנית, ההורים ומאמן הקבוצה בארץ.' }
+  ];
+  var day = [['08:00','ארוחת בוקר'],['09:30–11:30','אימון 1: טכני־טקטי'],['12:00','כוח וכושר / מניעת פציעות'],['13:30','ארוחת צהריים ומנוחה'],['16:00','סדנת וידאו / תזונה / מנטלי'],['17:00–19:00','אימון 2 או משחק'],['20:30','ארוחת ערב'],['21:30','זמן קבוצתי'],['22:30','כיבוי אורות']];
+  var safety = ['ראש משלחת ישראלית דוברת עברית לאורך כל הדרך','אנשי צוות נשים ישנות באותה קומה','מתחם סגור ושעת כיבוי אורות','ביטוח נסיעות ורפואי כלול','קבוצת וואטסאפ להורים עם תמונות ועדכון יומי'];
+  var faq = [
+    ['מתי חוזרים? יספיקו לליל הסדר?','חוזרים ביום ראשון 18.4, שלושה ימים לפני ליל הסדר.'],
+    ['מה רמת השחקניות?','שחקניות רשומות במועדון או בהמלצת מאמן. המחנה מתחלק לשתי קבוצות גיל: עד 14 ועד 17.'],
+    ['האם יש אוכל כשר?','כן, יש אפשרות כשרה. מסמנים בטופס ההרשמה.'],
+    ['מה עם טלפונים?','מותר טלפון בזמן החופשי. בשעות אימון וכיבוי אורות הטלפונים אצל הצוות.'],
+    ['מה אם צריך לבטל?','ביטול מלא עד 1 במרץ בניכוי ₪500. אחרי כן החזר רק מסיבה רפואית עם אישור, או אם הטיול מבוטל בגלל אזהרת מסע.']
+  ];
+  var tiers = [
+    { id:'early', tg:'עד 31 בינואר', nm:'הרשמה מוקדמת', p:10900, nt:'16 המקומות הראשונים בלבד' },
+    { id:'regular', tg:'מחיר מלא', nm:'הרשמה רגילה', p:11900, nt:'אח/ות או חברה מאותה קבוצה: ₪500 הנחה לכל אחת' },
+    { id:'team', tg:'לקבוצות', nm:'קבוצה (8+ שחקניות)', p:10500, nt:'המחיר לשחקנית. המאמנת מצטרפת בחינם' }
+  ];
+  var fmt = function(n){ return '₪' + n.toLocaleString('en-US'); };
+  var $ = function(id){ return document.getElementById(id); };
+
+  $('included').innerHTML = included.map(function(x,k){
+    return '<div class="card gl" data-rv style="--d:'+(k%3*.08)+'s"><div class="ico"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9F1B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+x.i+'"/></svg></div><h3>'+x.t+'</h3><p>'+x.b+'</p></div>';
+  }).join('');
+  $('evalSteps').innerHTML = evalSteps.map(function(x,k){
+    return '<div data-rv style="--d:'+(k*.08)+'s"><div class="step" style="--i:'+k+'"><div class="n">'+x.n+'</div><h3>'+x.t+'</h3><p>'+x.b+'</p></div></div>';
+  }).join('');
+  $('day').innerHTML = day.map(function(x){ return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'; }).join('');
+  $('safety').innerHTML = safety.map(function(x){
+    return '<div><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0464C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>'+x+'</span></div>';
+  }).join('');
+  $('faq').insertAdjacentHTML('beforeend', faq.map(function(x,k){
+    return '<details data-rv style="--d:'+(k*.06)+'s"><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>';
+  }).join(''));
+
+  // tiers + summary
+  var sel = 'early';
+  function renderTiers(){
+    $('tiers').innerHTML = tiers.map(function(t,k){
+      return '<button type="button" class="tier gl" data-id="'+t.id+'" aria-pressed="'+(t.id===sel)+'"><span class="tg">'+t.tg+'</span><span class="nm">'+t.nm+'</span><span class="pr">'+fmt(t.p)+'</span><span class="nt">'+t.nt+'</span></button>';
+    }).join('');
+    var t = tiers.filter(function(x){ return x.id===sel; })[0];
+    $('selName').textContent = t.nm; $('selPrice').textContent = fmt(t.p); $('balance').textContent = fmt(t.p-2000);
+    bindGlow($('tiers'));
+  }
+  $('tiers').addEventListener('click', function(e){
+    var b = e.target.closest('.tier'); if (!b) return;
+    sel = b.dataset.id;
+    ['selPrice','balance'].forEach(function(id){ $(id).style.opacity = 0; });
+    setTimeout(function(){ renderTiers(); ['selPrice','balance'].forEach(function(id){ $(id).style.opacity = 1; }); }, 180);
+  });
+  $('form').addEventListener('submit', function(e){
+    e.preventDefault(); $('form').style.display='none'; $('done').classList.add('show');
+    $('done').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  $('again').addEventListener('click', function(){ $('form').reset(); $('form').style.display=''; $('done').classList.remove('show'); });
+
+  // word-by-word: [brackets] = highlighted phrase
+  var p = document.querySelector('[data-words]'), out = '', hl = false;
+  p.textContent.split(/(\[|\])/).forEach(function(chunk){
+    if (chunk === '[') { hl = true; return; }
+    if (chunk === ']') { hl = false; return; }
+    chunk.split(/(\s+)/).forEach(function(w){
+      if (!w.trim()) { out += w; return; }
+      out += '<span class="w' + (hl ? ' hl' : '') + '">' + w + '</span>';
+    });
+  });
+  p.innerHTML = out;
+  var words = document.querySelectorAll('.st .w'), st = $('st');
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) document.documentElement.classList.add('rv-on');
+
+  // reveal + counters
+  function count(el){
+    var to = +el.dataset.count, t0 = null, dur = 1800;
+    if (reduce){ el.textContent = to.toLocaleString('en-US'); return; }
+    function f(t){ if(!t0) t0 = t; var k = Math.min((t-t0)/dur,1), e = 1-Math.pow(1-k,4);
+      el.textContent = Math.round(to*e).toLocaleString('en-US'); if (k<1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      en.target.querySelectorAll('[data-count]').forEach(count);
+      io.unobserve(en.target);
+    });
+  }, { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-rv], .safe').forEach(function(el){ io.observe(el); });
+
+  // cursor glow on cards
+  function bindGlow(root){
+    root.querySelectorAll('.gl').forEach(function(c){
+      c.addEventListener('pointermove', function(e){
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX-r.left)+'px'); c.style.setProperty('--my', (e.clientY-r.top)+'px');
+      });
+    });
+  }
+  bindGlow(document);
+  renderTiers();
+
+  // scroll: nav, word highlight, mobile CTA
+  var nav = $('nav'), fab = $('fab'), reg = $('register');
+  function onScroll(){
+    var y = window.scrollY;
+    nav.classList.toggle('solid', y > 30);
+    var r = st.getBoundingClientRect(), span = st.offsetHeight - window.innerHeight;
+    var k = Math.min(Math.max(-r.top / (span || 1), 0), 1);
+    var lit = Math.round(k * words.length * 1.15);
+    words.forEach(function(w,i){ w.classList.toggle('on', i < lit); });
+    var rr = reg.getBoundingClientRect();
+    fab.classList.toggle('show', y > window.innerHeight*.8 && !(rr.top < window.innerHeight && rr.bottom > 0));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // countdown to camp start (11.4.2027, Israel time)
+  var target = new Date('2027-04-11T06:00:00+03:00').getTime();
+  function tick(){
+    var d = Math.max(target - Date.now(), 0), s = Math.floor(d/1000);
+    $('cdD').textContent = Math.floor(s/86400);
+    $('cdH').textContent = String(Math.floor(s%86400/3600)).padStart(2,'0');
+    $('cdM').textContent = String(Math.floor(s%3600/60)).padStart(2,'0');
+    $('cdS').textContent = String(s%60).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
