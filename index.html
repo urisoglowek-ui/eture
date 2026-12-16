@@ -414,6 +414,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <div class="sep"></div>
         <small>כולל טיסה, ביטוח, לינה, ארוחות, ערכת ביגוד, העברות וחבילת הערכה אישית.</small>
         <button class="btn" type="submit">שריינו מקום</button>
+        <div id="formErr" role="alert" style="display:none;font-size:14px;color:#FFB4B7;text-align:center">משהו השתבש בשליחה. נסו שוב, או כתבו לנו ל־office@etureisrael.com</div>
         <div style="font-size:13px;color:#A1A1A6;text-align:center">התשלום מתבצע בקישור מאובטח שנשלח אליכם</div>
       </aside>
     </form>
@@ -507,9 +508,41 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     ['selPrice','balance'].forEach(function(id){ $(id).style.opacity = 0; });
     setTimeout(function(){ renderTiers(); ['selPrice','balance'].forEach(function(id){ $(id).style.opacity = 1; }); }, 180);
   });
+  // registrations are emailed to office@etureisrael.com via FormSubmit
+  var MAIL_TO = 'office@etureisrael.com';
   $('form').addEventListener('submit', function(e){
-    e.preventDefault(); $('form').style.display='none'; $('done').classList.add('show');
-    $('done').scrollIntoView({behavior:'smooth', block:'center'});
+    e.preventDefault();
+    var f = $('form'), btn = f.querySelector('button[type="submit"]'), err = $('formErr');
+    var t = tiers.filter(function(x){ return x.id===sel; })[0];
+    var v = function(n){ return f.elements[n].value; };
+    var data = {
+      _subject: 'הרשמה חדשה · Valencia Pro Week · ' + v('player'),
+      _template: 'table',
+      _replyto: v('email'),
+      'מסלול': t.nm + ' · ' + fmt(t.p),
+      'שם השחקנית': v('player'),
+      'שנת לידה': v('year'),
+      'קבוצה / מועדון': v('club'),
+      'עמדה': v('pos'),
+      'מידת חולצה': v('size'),
+      'כשרות': v('kosher'),
+      'שם ההורה': v('parent'),
+      'טלפון (וואטסאפ)': v('phone'),
+      'אימייל': v('email'),
+      'אישור תנאים': 'כן'
+    };
+    btn.disabled = true; btn.textContent = 'שולחים...'; err.style.display = 'none';
+    fetch('https://formsubmit.co/ajax/' + MAIL_TO, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function(r){ return r.json().then(function(j){ if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); }); })
+      .then(function(){
+        f.style.display='none'; $('done').classList.add('show');
+        $('done').scrollIntoView({behavior:'smooth', block:'center'});
+      })
+      .catch(function(){ err.style.display = 'block'; })
+      .then(function(){ btn.disabled = false; btn.textContent = 'שריינו מקום'; });
   });
   $('again').addEventListener('click', function(){ $('form').reset(); $('form').style.display=''; $('done').classList.remove('show'); });
 
